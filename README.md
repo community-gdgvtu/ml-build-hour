@@ -1,176 +1,193 @@
-# GDG On Campus VTU — Build Hour Platform
+# GDG On Campus VTU — ML Build Hour Platform
 
-A production-quality, open-source community platform for **GDG On Campus VTU Build Hour** sessions.
+An open-source community platform for **GDG On Campus VTU Build Hour** — where students learn, build real projects, and submit them through **GitHub Pull Requests**.
 
-Participants can learn, build real projects, submit source code through GitHub Pull Requests, and get featured in a public community gallery. Organizers can manage sessions, review submissions, and publish approved projects.
+> Built as a reusable, multi-session platform (not a one-time event page). Inspired by the community submission philosophy of [Hack Club Sprig](https://github.com/hackclub/sprig).
 
-> Inspired by the community submission philosophy of [Hack Club Sprig](https://github.com/hackclub/sprig).
+## Live Platform
 
-## What this platform includes
+- **Website:** https://ml-build-hour.vercel.app
+- **Repository:** https://github.com/community-gdgvtu/ml-build-hour
+- **Platform Guide (PDF):** [docs/Build-Hour-Platform-Guide.pdf](docs/Build-Hour-Platform-Guide.pdf)
 
-- **Public website** (Next.js) with sessions, learning center, project gallery, and submission guide
-- **Session architecture** for multiple Build Hour events (reusable, data-driven)
-- **GitHub PR-based submission workflow** (no direct commits to main)
-- **Automated submission validation** (Python script + GitHub Actions)
-- **Project gallery** powered by approved metadata in `gallery/projects.json`
-- **Organizer review workflow** using GitHub labels and PR reviews
-- **Beginner-friendly learning center** for AI/ML/GenAI
+## Overview
+
+**ML Build Hour** is a hands-on community initiative by GDG On Campus VTU. Participants explore Machine Learning, AI, and software development, build real projects, and publish their work through a transparent review workflow.
+
+This repository contains:
+- the **web platform** (Next.js)
+- **session** records and learning resources
+- the **submission** workflow for community projects
+- **validation** and review tooling
+- a public **project gallery** (approved projects only)
+
+## Key Features
+
+- **Multi-session Build Hour system** — reusable session pages with objectives, resources, challenges, and submissions
+- **Project gallery** — searchable/filterable gallery of approved community projects
+- **GitHub PR submissions** — real fork → branch → PR workflow (no direct commits to `main`)
+- **Automated validation** — GitHub Actions checks structure, docs, file safety, and size limits
+- **Organizer review flow** — approve/request changes/reject using GitHub PR reviews and labels
+- **Learning center** — beginner-friendly ML/AI/GenAI learning path
+- **Honest by default** — no fabricated stats, no fake winners, no unreviewed projects shown as approved
 
 ## Tech Stack
 
-- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, Lucide icons
-- **Data:** JSON files in the repository (sessions + approved gallery entries)
-- **Validation:** Python (`scripts/validate_submission.py`)
-- **CI:** GitHub Actions
-- **Deployment:** Vercel (recommended)
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js (App Router), TypeScript, Tailwind CSS |
+| UI | Lucide icons, custom shadcn-style components |
+| Data (v1) | Structured JSON files in the repository |
+| Validation | Python (`scripts/validate_submission.py`) |
+| CI | GitHub Actions |
+| Deployment | Vercel (recommended) |
 
-## Local Development
+## Project Structure
+
+```text
+ml-build-hour/
+├── src/                        # Next.js web app
+│   ├── app/                    # Pages (home, build-hours, projects, learn, submit, etc.)
+│   ├── components/             # UI components
+│   ├── data/                   # App data (sessions/projects JSON)
+│   └── lib/                    # Types + data access layer
+├── sessions/                   # Session records (source of truth for sessions)
+│   ├── index.json
+│   └── build-hour-01/
+├── submissions/                # Community submissions (via Pull Request)
+│   └── build-hour-01/
+│       └── <github-username>/
+│           └── <project-name>/
+├── gallery/                    # Approved/published gallery metadata
+│   └── projects.json
+├── docs/                       # Guides + platform PDF
+├── scripts/                    # Validation scripts
+└── .github/                    # PR template, issue templates, workflows
+```
+
+## Getting Started (Local Development)
 
 ### Prerequisites
 - Node.js 18+ (Node 20 recommended)
 - npm
 - Python 3.10+ (for submission validation)
 
-### Install & run
+### Run locally
+
 ```bash
 npm install
 npm run dev
 ```
-Open http://localhost:3000.
 
-### Available commands
+Open http://localhost:3000
+
+### Useful commands
+
 ```bash
-npm run dev      # Start local dev server
-npm run lint     # ESLint
-npm run build    # Production build
-npm run start    # Run production server
+npm run dev                 # Start development server
+npm run lint                # Run ESLint
+npm run typecheck           # TypeScript checks
+npm test                    # Run tests (data + validator)
+npm run build               # Production build
+npm run validate:submissions # Validate submission folders
 ```
 
-### Run submission validator
-```bash
-python3 scripts/validate_submission.py --all
-```
+## How Project Submissions Work
 
-## Project Structure
+Submissions are made through **GitHub Pull Requests** (not direct pushes to `main`).
 
-```text
-.
-├── src/                          # Next.js web app
-│   ├── app/                      # App Router pages
-│   │   ├── build-hours/          # Sessions list + [slug] detail
-│   │   ├── projects/             # Gallery + [id] detail
-│   │   ├── learn/                # Learning center
-│   │   ├── submit/               # Submission guide
-│   │   ├── hall-of-fame/         # Recognition
-│   │   └── about/                # About
-│   ├── components/               # UI components
-│   ├── data/                     # App data (sessions/projects JSON)
-│   └── lib/                      # Types and data access layer
-├── sessions/                     # Session records (community-facing)
-│   ├── index.json
-│   └── build-hour-01/
-│       ├── README.md
-│       └── challenge.md
-├── submissions/                  # Community submissions (via PR)
-│   └── build-hour-01/
-│       └── <github-username>/
-│           └── <project-name>/
-├── gallery/
-│   ├── projects.json             # Approved/published gallery entries
-│   └── README.md
-├── docs/                         # Guides
-├── scripts/
-│   └── validate_submission.py    # Submission validator
-├── .github/
-│   ├── workflows/validate-submission.yml
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── ISSUE_TEMPLATE/
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-└── LICENSE
-```
-
-## How Participants Submit a Project
+### Participant workflow
 
 1. **Fork** this repository.
-2. **Create a branch** for your submission.
-3. **Add your project** under the correct session:
-   ```text
-   submissions/<session-id>/<your-github-username>/<your-project-name>/
+2. **Create a branch**:
+   ```bash
+   git checkout -b submission/build-hour-01-<your-github>-<project-name>
    ```
-4. **Include required files**:
-   - `README.md` (required)
-   - `src/` and/or `notebooks/`
-   - `requirements.txt` for Python projects
-   - `assets/` for screenshots (optional)
-5. **Commit and push** to your fork.
-6. **Open a Pull Request** to `main` and fill in the PR template.
-7. **GitHub Actions validates** the submission structure and safety rules.
-8. **Organizers review** and approve/request changes.
-9. **Approved projects** are added to `gallery/projects.json` and appear on the website.
+3. **Add your project** in the correct folder:
+   ```text
+   submissions/build-hour-01/<your-github-username>/<your-project-name>/
+   ├── README.md
+   ├── requirements.txt        # if using Python
+   ├── src/
+   ├── notebooks/              # optional
+   └── assets/                 # optional
+   ```
+4. **Fill in your README** (project details, setup, results, dataset license/source, learning outcomes).
+5. **Commit & push** your branch.
+6. **Open a Pull Request** and complete the PR template.
+7. **Automated validation** runs on the PR.
+8. **Organizer review**: approved / changes requested / rejected.
+9. **Published**: approved projects are added to `gallery/projects.json` and appear on the website.
 
-Full guide: [docs/submission-guide.md](docs/submission-guide.md)
+📄 Full guide: [docs/submission-guide.md](docs/submission-guide.md)  
+📄 Project template/rules: [docs/project-guidelines.md](docs/project-guidelines.md)
 
-## How Organizers Review & Approve
+## How Organizers Review & Publish
 
-1. Review the PR using [docs/review-process.md](docs/review-process.md).
-2. Confirm the validator passed and the checklist is complete.
-3. Check documentation, attribution, safety, and honesty of results.
-4. Request changes or approve.
-5. Merge the approved PR.
-6. Add/update the project entry in `gallery/projects.json` (and thumbnail if available).
-7. Deploy (Vercel auto-deploys on merge if connected).
+1. Confirm the PR passes the **Validate Submission** workflow.
+2. Review using [docs/review-process.md](docs/review-process.md).
+3. Check documentation, safety, attribution, and honest results.
+4. Label and review the PR (`approved`, `changes-requested`, etc.).
+5. Merge approved PRs.
+6. Add the approved entry to `gallery/projects.json` (and keep `src/data/projects.json` in sync).
+7. Deploy (Vercel auto-deploy on merge if connected).
 
-> The gallery only displays projects that are approved and published in `gallery/projects.json`. Open PRs are not treated as approved projects.
+> Only projects marked/published as approved in `gallery/projects.json` appear as approved in the gallery.
+
+## Validation & Safety
+
+The validator (`scripts/validate_submission.py`) checks:
+- correct session/user/project folder structure
+- required `README.md` and key metadata
+- forbidden files (e.g. `.env`, keys, virtual envs, `node_modules`)
+- blocked large/binary model artifacts
+- file size limits
+- basic secret-pattern scanning
+
+Safety rules:
+- No secrets/API keys committed
+- No direct commits to `main`
+- CI does **not** execute submitted code/notebooks
+- No fabricated results or fake project records
 
 ## Adding a New Build Hour Session
 
-1. Add a session entry to `sessions/index.json` (and keep `src/data/sessions.json` in sync).
+1. Add the session in `sessions/index.json` (and keep `src/data/sessions.json` in sync).
 2. Create `sessions/<session-id>/README.md` (and optional `challenge.md`).
-3. Create `submissions/<session-id>/` folder.
-4. The website will automatically render the new session.
-
-## GitHub Setup (Recommended)
-
-1. Create the repository: `community-gdgvtu/ml-build-hour` (or your chosen org/name).
-2. Push this code to `main`.
-3. Protect `main` branch:
-   - require pull requests
-   - require 1+ review
-   - require status checks to pass (`Validate Submission`)
-4. Create labels:
-   - `submission`, `pending-review`, `changes-requested`, `approved`, `rejected`, `invalid`
-5. Enable GitHub Actions.
+3. Create `submissions/<session-id>/`.
+4. The website will render the new session automatically.
 
 ## Deployment (Vercel)
 
-1. Import the GitHub repository into Vercel.
-2. Framework preset: **Next.js** (auto-detected).
-3. Build command: `npm run build`
-4. Output: default (Next.js)
-5. Set environment variables if needed (none required for the base version).
-6. Deploy.
+1. Import this repository into Vercel.
+2. Framework: **Next.js** (auto-detected).
+3. Build command: `npm run build`.
+4. No environment variables are required for the base version.
+5. Connect GitHub for automatic deploys on merge to `main`.
 
-After connecting Vercel to GitHub, merges to `main` will auto-deploy.
+## Documentation
 
-## Security & Safety Notes
+- [Platform Guide (PDF)](docs/Build-Hour-Platform-Guide.pdf)
+- [Getting Started](docs/getting-started.md)
+- [Submission Guide](docs/submission-guide.md)
+- [Project Guidelines](docs/project-guidelines.md)
+- [Review Process](docs/review-process.md)
+- [FAQ](docs/faq.md)
+- [ML Guide](docs/machine-learning-guide.md)
 
-- No secrets in the frontend.
-- No direct commits to main.
-- Validator blocks `.env`, keys, virtual envs, and large/binary model files.
-- CI does **not** execute submitted notebooks or project code.
-- Only approved entries are published in the gallery.
+## Community
 
-## Configuration / Credentials
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Code of Conduct:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- **License:** [MIT](LICENSE)
 
-The base platform runs with **no required credentials**.
+## Maintainers / Organizers
 
-Optional future env vars are documented in [.env.example](.env.example).
+For the official GDG On Campus VTU Build Hour team:
+- protect `main` (PR + review + required checks)
+- use issue/PR labels for submission review
+- publish only verified session details and approved projects
 
-## Contributing
+---
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-
-## License
-
-[MIT](LICENSE)
+Made for the **GDG On Campus VTU** community. Open source and community-driven.

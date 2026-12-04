@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GDG On Campus VTU — Build Hour Platform Guide</title>
+  <style>
+    :root{--ink:#1a1a1a;--muted:#5f6368;--brand:#1a73e8;--bg:#ffffff;--soft:#f6f8fa;--border:#e5e7eb;--green:#137333;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:12.5px;}
+    .page{max-width:900px;margin:0 auto;padding:36px 40px;}
+    .cover{padding:28px 0 18px;border-bottom:3px solid #1a73e8;margin-bottom:22px;}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase;margin:0 0 8px;}
+    h1{font-size:34px;line-height:1.15;margin:0 0 10px;color:#111;}
+    .subtitle{font-size:16px;color:#3c4043;max-width:720px;margin:0;}
+    .meta{margin-top:16px;font-size:12px;color:var(--muted);}
+    h2{font-size:20px;margin:26px 0 10px;color:#111;padding-bottom:6px;border-bottom:1px solid var(--border);}
+    h3{font-size:14px;margin:16px 0 6px;color:#111;}
+    p{margin:0 0 10px;}
+    ul,ol{margin:8px 0 12px 20px;padding:0;}
+    li{margin:5px 0;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+    .card{border:1px solid var(--border);border-radius:10px;padding:14px;background:#fff;}
+    .card h3{margin-top:0;}
+    .note{background:#e8f0fe;border:1px solid #cfe0fc;border-radius:10px;padding:12px 14px;margin:12px 0;}
+    .warn{background:#fef7e0;border:1px solid #f5df8a;border-radius:10px;padding:12px 14px;margin:12px 0;}
+    .ok{background:#e6f4ea;border:1px solid #cce8d5;border-radius:10px;padding:12px 14px;margin:12px 0;}
+    code, pre{font-family:Consolas, "Courier New", monospace;font-size:11px;}
+    pre{background:#1f1f1f;color:#f1f3f4;padding:14px;border-radius:10px;overflow-wrap:break-word;white-space:pre-wrap;margin:10px 0;}
+    .inline{background:#f1f3f4;padding:1px 5px;border-radius:4px;}
+    table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:12px;}
+    th,td{border:1px solid var(--border);padding:8px 10px;vertical-align:top;text-align:left;}
+    th{background:#f6f8fa;}
+    .footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);}
+    .tag{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef3fd;color:#1967d2;font-size:10px;font-weight:700;margin-right:6px;}
+    .small{font-size:11.5px;color:var(--muted);}
+    a{color:#1a73e8;}
+    .page-break{page-break-before:always;}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <p class="eyebrow">GDG On Campus VTU</p>
+      <h1>Build Hour Platform Guide</h1>
+      <p class="subtitle">A community-powered platform for learning, building, and sharing real projects through GitHub Pull Requests.</p>
+      <div class="meta">
+        <span class="tag">Open Source</span>
+        <span class="tag">Community Platform</span>
+        <span class="tag">PR-Based Submissions</span>
+        <p style="margin-top:10px;"><strong>Repository:</strong> https://github.com/community-gdgvtu/ml-build-hour<br/>
+        <strong>Live Platform:</strong> https://ml-build-hour.vercel.app</p>
+      </div>
+    </div>
+
+    <h2>1. What is Build Hour?</h2>
+    <p><strong>Build Hour</strong> is a recurring community session by GDG On Campus VTU where participants learn a concept, build a small real project, and submit it for review. The platform makes this process permanent and reusable across multiple sessions (Machine Learning, AI, Generative AI, etc.).</p>
+    <div class="grid">
+      <div class="card"><h3>For Participants</h3><ul><li>Discover upcoming and previous sessions</li><li>Learn from beginner-friendly guides</li><li>Build real projects</li><li>Submit code via GitHub Pull Request</li><li>Get featured in the community gallery</li></ul></div>
+      <div class="card"><h3>For Organizers</h3><ul><li>Create/manage multiple Build Hour sessions</li><li>Review PR submissions</li><li>Request changes or approve</li><li>Publish approved projects to the gallery</li><li>Feature outstanding community work</li></ul></div>
+    </div>
+
+    <h2>2. How the Platform Works</h2>
+    <ol>
+      <li><strong>Website (Next.js):</strong> Displays sessions, learning resources, project gallery, and submission instructions.</li>
+      <li><strong>Session data:</strong> Stored in <span class="inline">sessions/</span> (structured JSON + markdown). Easy to update for new Build Hours.</li>
+      <li><strong>Project submissions:</strong> Participants submit by creating a folder under <span class="inline">submissions/</span> and opening a Pull Request.</li>
+      <li><strong>Automated validation:</strong> GitHub Actions runs a Python validator to check structure, required README, file sizes/types, and blocks secrets/unsafe files. It does <strong>not</strong> execute submitted code.</li>
+      <li><strong>Organizer review:</strong> Organizers review the PR, give feedback, approve/request changes/reject.</li>
+      <li><strong>Gallery publish:</strong> Only approved projects added to <span class="inline">gallery/projects.json</span> appear on the public website. Open PRs are not shown as approved.</li>
+    </ol>
+    <div class="note"><strong>Key principle:</strong> Real GitHub workflow + real review + honest project records. No fake stats, no fake winners, no direct public commits to main.</div>
+
+    <h2>3. Repository Structure</h2>
+    <pre>ml-build-hour/
+├── src/                    # Next.js website (App Router)
+├── sessions/               # Session metadata (index.json + session folders)
+├── submissions/            # Community project submissions (via PR)
+│   └── build-hour-01/
+│       └── &lt;github-username&gt;/
+│           └── &lt;project-name&gt;/
+│               ├── README.md
+│               ├── src/
+│               ├── notebooks/
+│               ├── assets/
+│               └── requirements.txt
+├── gallery/
+│   └── projects.json       # Approved/published gallery entries only
+├── docs/                   # Guides (submission, review, FAQ, etc.)
+├── scripts/
+│   └── validate_submission.py
+└── .github/
+    ├── workflows/validate-submission.yml
+    └── PULL_REQUEST_TEMPLATE.md</pre>
+
+    <h2>4. How to Submit a Project (Participant PR Workflow)</h2>
+    <h3>Step 1 — Fork the repository</h3>
+    <p>Open <a href="https://github.com/community-gdgvtu/ml-build-hour">https://github.com/community-gdgvtu/ml-build-hour</a> and click <strong>Fork</strong>.</p>
+
+    <h3>Step 2 — Clone your fork</h3>
+    <pre>git clone https://github.com/&lt;your-username&gt;/ml-build-hour.git
+cd ml-build-hour</pre>
+
+    <h3>Step 3 — Create a branch</h3>
+    <pre>git checkout -b submission/build-hour-01-&lt;your-github&gt;-&lt;project-name&gt;</pre>
+
+    <h3>Step 4 — Create your project folder</h3>
+    <pre>submissions/build-hour-01/&lt;your-github-username&gt;/&lt;your-project-name&gt;/
+  README.md
+  requirements.txt   (for Python projects)
+  src/               (source code)
+  notebooks/         (optional)
+  assets/            (screenshots, optional)</pre>
+
+    <h3>Step 5 — Add code and complete README</h3>
+    <p>Your README must include: project name, participant name/GitHub, session ID, category, description, problem statement, technologies, dataset source/license (or “No external dataset used”), setup/run steps, actual results (honest), screenshots/demo (if any), and learning outcomes.</p>
+
+    <h3>Step 6 — Commit and push</h3>
+    <pre>git add .
+git commit -m "Add build-hour-01 submission: &lt;project-name&gt;"
+git push origin submission/build-hour-01-&lt;your-github&gt;-&lt;project-name&gt;</pre>
+
+    <h3>Step 7 — Open a Pull Request</h3>
+    <p>On GitHub, click <strong>Compare &amp; pull request</strong>. Set base to <span class="inline">community-gdgvtu/ml-build-hour</span> (main), fill the PR template, and submit.</p>
+
+    <h3>Step 8 — Validation &amp; Review</h3>
+    <p>GitHub Actions validates the submission. Organizers review and may approve, request changes, or reject. After approval and merge, the project is added to the gallery.</p>
+
+    <div class="warn"><strong>Important rules:</strong> Do not commit API keys, <span class="inline">.env</span> files, passwords, virtual environments, or large model/dataset binaries. Do not fabricate results. Credit datasets/models/tutorials you used.</div>
+
+    <div class="page-break"></div>
+    <h2>5. How Organizers Review &amp; Publish</h2>
+    <table>
+      <tr><th>Step</th><th>Action</th></tr>
+      <tr><td>1</td><td>Check PR passes "Validate Submission" GitHub Action.</td></tr>
+      <tr><td>2</td><td>Review README completeness, folder structure, and honesty of results.</td></tr>
+      <tr><td>3</td><td>Confirm no secrets, no large binaries, no plagiarism/licensing issues.</td></tr>
+      <tr><td>4</td><td>Label PR: <span class="inline">pending-review</span>, <span class="inline">changes-requested</span>, <span class="inline">approved</span>, or <span class="inline">rejected</span>.</td></tr>
+      <tr><td>5</td><td>Merge approved PR.</td></tr>
+      <tr><td>6</td><td>Add project entry to <span class="inline">gallery/projects.json</span> (and keep <span class="inline">src/data/projects.json</span> in sync) so it appears on the website.</td></tr>
+    </table>
+    <div class="ok"><strong>Safety:</strong> Organizers do not execute untrusted notebooks/code during review. The gallery only shows approved/published entries.</div>
+
+    <h2>6. Local Development (for maintainers)</h2>
+    <pre>npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run validate:submissions</pre>
+
+    <h2>7. WhatsApp Group Message (Copy-Paste)</h2>
+    <p class="small">Use the message below to share submission instructions in the community group.</p>
+    <pre>🚀 GDG On Campus VTU — Build Hour Project Submissions (How to submit)
+
+We’ve set up a Build Hour platform where you can learn + build projects and submit them via GitHub (real open-source workflow).
+
+🌐 Platform: https://ml-build-hour.vercel.app
+📦 GitHub Repo: https://github.com/community-gdgvtu/ml-build-hour
+
+✅ How to submit your project (Pull Request flow)
+
+1) Fork the repo
+- Open the repo and click “Fork”
+
+2) Clone your fork
+git clone https://github.com/&lt;your-username&gt;/ml-build-hour.git
+cd ml-build-hour
+
+3) Create a new branch
+git checkout -b submission/build-hour-01-&lt;your-github&gt;-&lt;project-name&gt;
+
+4) Add your project in the correct folder
+submissions/build-hour-01/&lt;your-github-username&gt;/&lt;your-project-name&gt;/
+
+Example:
+submissions/build-hour-01/yourname/spam-classifier/
+  README.md
+  requirements.txt
+  src/
+  notebooks/ (optional)
+  assets/ (optional)
+
+5) Add your code + README
+Your README must include: project name, your name/GitHub, session ID (build-hour-01), description, problem statement, tech used, dataset source/license (or “No external dataset used”), how to run, results (honest), and what you learned.
+
+6) Commit &amp; push
+git add .
+git commit -m "Add build-hour-01 submission: &lt;project-name&gt;"
+git push origin submission/build-hour-01-&lt;your-github&gt;-&lt;project-name&gt;
+
+7) Open a Pull Request (PR)
+- Go to your fork on GitHub → “Compare &amp; pull request”
+- Base: community-gdgvtu/ml-build-hour (main)
+- Fill the PR template and submit
+
+8) Auto-check + Review
+- GitHub Actions will validate your folder/README/safety rules.
+- Organizers will review. If changes are needed, update your PR.
+- After approval + merge, your project gets published in the gallery.
+
+⚠️ Important rules
+- Don’t push directly to main
+- Don’t commit API keys, .env files, passwords/tokens
+- Don’t upload large datasets/model weights (link them instead)
+- Don’t fake results — be honest
+- Beginners are welcome (even small notebooks/projects are fine)
+
+Need help? Check the Submission Guide in the repo/docs or ask here. Let’s build! 💻🔥</pre>
+
+    <h2>8. Important Links</h2>
+    <table>
+      <tr><th>Resource</th><th>Link</th></tr>
+      <tr><td>GitHub Repository</td><td>https://github.com/community-gdgvtu/ml-build-hour</td></tr>
+      <tr><td>Submission Guide</td><td>https://github.com/community-gdgvtu/ml-build-hour/blob/main/docs/submission-guide.md</td></tr>
+      <tr><td>Project Guidelines</td><td>https://github.com/community-gdgvtu/ml-build-hour/blob/main/docs/project-guidelines.md</td></tr>
+      <tr><td>Review Process</td><td>https://github.com/community-gdgvtu/ml-build-hour/blob/main/docs/review-process.md</td></tr>
+      <tr><td>Live Platform</td><td>https://ml-build-hour.vercel.app</td></tr>
+    </table>
+
+    <div class="footer">
+      <strong>GDG On Campus VTU — Build Hour</strong> · Open-source community platform · Built for learning, building, and sharing.<br/>
+      This is a community project and not an official Google product.
+    </div>
+  </div>
+</body>
+</html>
