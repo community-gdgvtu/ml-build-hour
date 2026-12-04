@@ -1,0 +1,30 @@
+{
+  "projects": [
+    {
+      "id": "sample-hello-ml-basics",
+      "title": "Hello ML Basics (Sample)",
+      "description": "A clearly marked sample submission showing the expected folder structure and README format for Build Hour projects. This is not a real participant project.",
+      "participant": {
+        "name": "Sample Student",
+        "github": "gdgocbelagavi-sample",
+        "team": []
+      },
+      "sessionId": "build-hour-01",
+      "sessionTitle": "Build Hour 01 — Introduction to Machine Learning",
+      "category": "Machine Learning",
+      "technologies": ["Python", "scikit-learn", "Pandas"],
+      "status": "sample",
+      "featured": false,
+      "thumbnail": "/images/projects/sample-ml.svg",
+      "repoPath": "submissions/build-hour-01/_sample-student/hello-ml-basics",
+      "githubUrl": "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/tree/main/submissions/build-hour-01/_sample-student/hello-ml-basics",
+      "demoUrl": null,
+      "date": null,
+      "highlights": [
+        "Shows required README structure",
+        "Demonstrates a simple scikit-learn workflow",
+        "Marked as sample — not a real submission"
+      ]
+    }
+  ]
+}
