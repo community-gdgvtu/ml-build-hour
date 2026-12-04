@@ -2,8 +2,6 @@
 
 An open-source community platform for **GDG On Campus VTU Build Hour** — where students learn, build real projects, and submit them through **GitHub Pull Requests**.
 
-> Built as a reusable, multi-session platform (not a one-time event page). Inspired by the community submission philosophy of [Hack Club Sprig](https://github.com/hackclub/sprig).
-
 ## Live Platform
 
 - **Website:** https://ml-build-hour.vercel.app
