@@ -3,25 +3,86 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbfbfa;
+  --foreground: #1a1a1a;
+  --muted: #5f6368;
+  --surface: #ffffff;
+  --surface-alt: #f3f5f7;
+  --border: #e5e7eb;
+  --google-blue: #4285f4;
+  --google-red: #ea4335;
+  --google-yellow: #f9ab00;
+  --google-green: #34a853;
+  --brand: #1a73e8;
+  --brand-dark: #1557b0;
+  --radius: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide uppercase;
+    color: var(--brand);
+  }
+  .heading-1 {
+    @apply text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl;
+    font-family: var(--font-display), system-ui, sans-serif;
+    line-height: 1.08;
+  }
+  .heading-2 {
+    @apply text-3xl font-bold tracking-tight sm:text-4xl;
+    font-family: var(--font-display), system-ui, sans-serif;
+    line-height: 1.15;
+  }
+  .heading-3 {
+    @apply text-xl font-semibold tracking-tight sm:text-2xl;
+    font-family: var(--font-display), system-ui, sans-serif;
+  }
+  .body-large {
+    @apply text-lg leading-8;
+    color: var(--muted);
+  }
+}
+
+.prose-custom p { margin-bottom: 1rem; line-height: 1.8; color: #3c4043; }
+.prose-custom h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; font-family: var(--font-display), system-ui, sans-serif; }
+.prose-custom h3 { font-size: 1.2rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; font-family: var(--font-display), system-ui, sans-serif; }
+.prose-custom ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #3c4043; }
+.prose-custom li { margin-bottom: 0.4rem; line-height: 1.75; }
+.prose-custom a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.prose-custom code { background: #f1f3f4; padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 0.9em; }
+
+/* subtle grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(66, 133, 244, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(66, 133, 244, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

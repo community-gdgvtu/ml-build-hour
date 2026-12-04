@@ -1,0 +1,153 @@
+{
+  "sessions": [
+    {
+      "id": "build-hour-01",
+      "number": 1,
+      "slug": "build-hour-01",
+      "title": "Introduction to Machine Learning",
+      "shortDescription": "A beginner-friendly session introducing the foundations of machine learning, datasets, and your first predictive model.",
+      "description": "Session details coming soon. This is a placeholder entry for the first Build Hour session. Organizers can update this file with the actual date, agenda, and resources.",
+      "date": null,
+      "status": "upcoming",
+      "theme": "Machine Learning Foundations",
+      "difficulty": "Beginner",
+      "learningObjectives": [
+        "Understand what AI and machine learning are",
+        "Learn the difference between features and labels",
+        "Explore a simple dataset and train a basic model",
+        "Submit your first project to the Build Hour gallery"
+      ],
+      "technologies": ["Python", "scikit-learn", "Pandas", "Jupyter"],
+      "topicsCovered": [
+        "What is Machine Learning?",
+        "Datasets, features, and labels",
+        "Training vs testing",
+        "Building a simple classifier"
+      ],
+      "resources": [
+        {
+          "title": "Google Machine Learning Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "type": "course"
+        },
+        {
+          "title": "scikit-learn Getting Started",
+          "url": "https://scikit-learn.org/stable/getting_started.html",
+          "type": "docs"
+        },
+        {
+          "title": "Kaggle: Intro to Machine Learning",
+          "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+          "type": "course"
+        }
+      ],
+      "challenge": {
+        "title": "Build Your First ML Project",
+        "description": "Create a small machine learning project using a public dataset. It can be a notebook or a Python script. Beginners are welcome to follow a guided tutorial and explain what they learned.",
+        "starterIdeas": [
+          "Classify iris flowers using scikit-learn",
+          "Predict house prices with linear regression",
+          "Explore a dataset and visualize patterns"
+        ]
+      },
+      "submissionDeadline": null,
+      "published": true
+    },
+    {
+      "id": "build-hour-02",
+      "number": 2,
+      "slug": "build-hour-02",
+      "title": "Machine Learning Projects",
+      "shortDescription": "Hands-on session focused on building and sharing practical machine learning projects.",
+      "description": "Session details coming soon. Placeholder for a future Build Hour focused on end-to-end ML projects.",
+      "date": null,
+      "status": "upcoming",
+      "theme": "Applied Machine Learning",
+      "difficulty": "Beginner to Intermediate",
+      "learningObjectives": [
+        "Frame a problem as an ML task",
+        "Train and evaluate a model",
+        "Document your project clearly",
+        "Share your work through a pull request"
+      ],
+      "technologies": ["Python", "scikit-learn", "Pandas", "Matplotlib"],
+      "topicsCovered": [
+        "Problem framing",
+        "Model evaluation",
+        "Project documentation",
+        "Presenting results honestly"
+      ],
+      "resources": [
+        {
+          "title": "Kaggle: Intermediate Machine Learning",
+          "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+          "type": "course"
+        },
+        {
+          "title": "Pandas User Guide",
+          "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+          "type": "docs"
+        }
+      ],
+      "challenge": {
+        "title": "Ship an ML Project",
+        "description": "Build a project that solves a small real-world problem. Document your dataset, approach, and results.",
+        "starterIdeas": [
+          "Spam message classifier",
+          "Student performance predictor",
+          "Movie recommendation baseline"
+        ]
+      },
+      "submissionDeadline": null,
+      "published": true
+    },
+    {
+      "id": "build-hour-03",
+      "number": 3,
+      "slug": "build-hour-03",
+      "title": "Generative AI",
+      "shortDescription": "Explore LLMs, prompts, and how to build useful applications with generative AI APIs.",
+      "description": "Session details coming soon. Placeholder for a future Build Hour on generative AI.",
+      "date": null,
+      "status": "upcoming",
+      "theme": "Generative AI",
+      "difficulty": "Intermediate",
+      "learningObjectives": [
+        "Understand how large language models work at a high level",
+        "Practice prompt engineering basics",
+        "Build a small app using an AI API",
+        "Learn responsible use of AI APIs"
+      ],
+      "technologies": ["Python", "JavaScript", "LLM APIs"],
+      "topicsCovered": [
+        "LLM fundamentals",
+        "Tokens and embeddings",
+        "Prompt engineering",
+        "Building with AI APIs"
+      ],
+      "resources": [
+        {
+          "title": "Google Generative AI Learning Path",
+          "url": "https://ai.google.dev/gemini-api/docs",
+          "type": "docs"
+        },
+        {
+          "title": "Prompt Engineering Guide",
+          "url": "https://www.promptingguide.ai/",
+          "type": "guide"
+        }
+      ],
+      "challenge": {
+        "title": "Build a GenAI Tool",
+        "description": "Create a useful tool powered by a generative AI API. Be transparent about the model used and your own contribution.",
+        "starterIdeas": [
+          "Study notes summarizer",
+          "Code explainer for beginners",
+          "AI-powered FAQ bot for a campus club"
+        ]
+      },
+      "submissionDeadline": null,
+      "published": true
+    }
+  ]
+}

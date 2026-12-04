@@ -1,0 +1,56 @@
+name: Validate Submission
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "submissions/**"
+      - "scripts/validate_submission.py"
+      - "sessions/index.json"
+      - ".github/workflows/validate-submission.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate project submission
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Collect changed files
+        id: changed
+        shell: bash
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          git diff --name-only "$BASE_SHA" "$HEAD_SHA" > changed_files.txt
+          echo "Changed files:"
+          cat changed_files.txt
+          echo ""
+          if grep -q '^submissions/' changed_files.txt; then
+            echo "has_submissions=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_submissions=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate submission structure and safety checks
+        if: steps.changed.outputs.has_submissions == 'true'
+        run: |
+          python3 scripts/validate_submission.py --changed-files-file changed_files.txt
+
+      - name: No submission changes detected
+        if: steps.changed.outputs.has_submissions != 'true'
+        run: |
+          echo "No files under submissions/ were changed. Skipping submission validation."
