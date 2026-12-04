@@ -13,17 +13,17 @@ const platformLinks = [
 ];
 
 const communityLinks = [
-  { label: "GitHub Repository", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour", external: true },
+  { label: "GitHub Repository", href: "https://github.com/community-gdgvtu/ml-build-hour", external: true },
   { label: "GDG Community", href: "https://gdg.community.dev/", external: true },
   { label: "Google Developer Groups", href: "https://developers.google.com/community/gdg", external: true },
   { label: "Google for Developers", href: "https://developers.google.com/", external: true },
 ];
 
 const resourceLinks = [
-  { label: "Getting Started", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/blob/main/docs/getting-started.md", external: true },
-  { label: "Submission Guide", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/blob/main/docs/submission-guide.md", external: true },
-  { label: "Contributing", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/blob/main/CONTRIBUTING.md", external: true },
-  { label: "Code of Conduct", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/blob/main/CODE_OF_CONDUCT.md", external: true },
+  { label: "Getting Started", href: "https://github.com/community-gdgvtu/ml-build-hour/blob/main/docs/getting-started.md", external: true },
+  { label: "Submission Guide", href: "https://github.com/community-gdgvtu/ml-build-hour/blob/main/docs/submission-guide.md", external: true },
+  { label: "Contributing", href: "https://github.com/community-gdgvtu/ml-build-hour/blob/main/CONTRIBUTING.md", external: true },
+  { label: "Code of Conduct", href: "https://github.com/community-gdgvtu/ml-build-hour/blob/main/CODE_OF_CONDUCT.md", external: true },
 ];
 
 export function Footer() {
@@ -49,7 +49,7 @@ export function Footer() {
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="https://github.com/gdgocbelagavi/community-gdgvtu-build-hour"
+                href="https://github.com/community-gdgvtu/ml-build-hour"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-foreground hover:border-[#c7d2e0] hover:bg-surface-alt transition-colors"

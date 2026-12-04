@@ -362,7 +362,7 @@ export default function Home() {
                   Read submission guide
                 </ButtonLink>
                 <a
-                  href="https://github.com/gdgocbelagavi/community-gdgvtu-build-hour"
+                  href="https://github.com/community-gdgvtu/ml-build-hour"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-[#5f6368] px-6 py-3 text-[15px] font-semibold text-white hover:bg-white/10 transition-colors"

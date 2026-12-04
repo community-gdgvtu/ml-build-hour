@@ -132,7 +132,7 @@ Full guide: [docs/submission-guide.md](docs/submission-guide.md)
 
 ## GitHub Setup (Recommended)
 
-1. Create the repository: `gdgocbelagavi/community-gdgvtu-build-hour` (or your chosen org/name).
+1. Create the repository: `community-gdgvtu/ml-build-hour` (or your chosen org/name).
 2. Push this code to `main`.
 3. Protect `main` branch:
    - require pull requests

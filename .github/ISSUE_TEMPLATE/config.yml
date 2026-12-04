@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Submission Guide
-    url: https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/blob/main/docs/submission-guide.md
+    url: https://github.com/community-gdgvtu/ml-build-hour/blob/main/docs/submission-guide.md
     about: Read the submission guide before opening an issue.

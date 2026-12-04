@@ -164,7 +164,7 @@ export default function SessionDetailPage({ params }: Props) {
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href="/submit" size="md">Full submission guide</ButtonLink>
                 <a
-                  href="https://github.com/gdgocbelagavi/community-gdgvtu-build-hour"
+                  href="https://github.com/community-gdgvtu/ml-build-hour"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground px-2"

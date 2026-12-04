@@ -8,7 +8,7 @@ Submissions are made through **GitHub Pull Requests**. This keeps the process tr
 
 ## Step 1 — Fork the repository
 
-1. Open the official repository: https://github.com/gdgocbelagavi/community-gdgvtu-build-hour
+1. Open the official repository: https://github.com/community-gdgvtu/ml-build-hour
 2. Click **Fork** (top-right).
 3. Clone your fork:
    ```bash

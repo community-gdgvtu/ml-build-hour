@@ -77,7 +77,7 @@ export function Navbar() {
 
         <div className="hidden lg:flex items-center gap-3">
           <a
-            href="https://github.com/gdgocbelagavi/community-gdgvtu-build-hour"
+            href="https://github.com/community-gdgvtu/ml-build-hour"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-surface-alt transition-colors"
@@ -119,7 +119,7 @@ export function Navbar() {
               </Link>
             ))}
             <a
-              href="https://github.com/gdgocbelagavi/community-gdgvtu-build-hour"
+              href="https://github.com/community-gdgvtu/ml-build-hour"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 inline-flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-medium text-[#3c4043] hover:bg-surface-alt"

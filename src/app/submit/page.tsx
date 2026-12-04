@@ -13,7 +13,7 @@ const steps = [
     icon: GitFork,
     title: "Fork the repository",
     description: "Go to the official GitHub repository and click Fork. This creates your own copy where you can work safely.",
-    detail: "Repository: github.com/gdgocbelagavi/community-gdgvtu-build-hour",
+    detail: "Repository: github.com/community-gdgvtu/ml-build-hour",
   },
   {
     icon: FolderPlus,
@@ -68,7 +68,7 @@ export default function SubmitPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a
-              href="https://github.com/gdgocbelagavi/community-gdgvtu-build-hour"
+              href="https://github.com/community-gdgvtu/ml-build-hour"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-[15px] font-semibold text-white hover:bg-brand-dark transition-colors"
@@ -164,10 +164,10 @@ export default function SubmitPage() {
                 <h3 className="font-display text-lg font-semibold text-foreground">Helpful links</h3>
                 <ul className="mt-4 space-y-3 text-sm">
                   {[
-                    { label: "Submission guide (repo)", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/blob/main/docs/submission-guide.md" },
-                    { label: "Project guidelines", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/blob/main/docs/project-guidelines.md" },
-                    { label: "Sample submission", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/tree/main/submissions/build-hour-01/sample-student/hello-ml-basics" },
-                    { label: "Contributing guide", href: "https://github.com/gdgocbelagavi/community-gdgvtu-build-hour/blob/main/CONTRIBUTING.md" },
+                    { label: "Submission guide (repo)", href: "https://github.com/community-gdgvtu/ml-build-hour/blob/main/docs/submission-guide.md" },
+                    { label: "Project guidelines", href: "https://github.com/community-gdgvtu/ml-build-hour/blob/main/docs/project-guidelines.md" },
+                    { label: "Sample submission", href: "https://github.com/community-gdgvtu/ml-build-hour/tree/main/submissions/build-hour-01/sample-student/hello-ml-basics" },
+                    { label: "Contributing guide", href: "https://github.com/community-gdgvtu/ml-build-hour/blob/main/CONTRIBUTING.md" },
                   ].map((l) => (
                     <li key={l.href}>
                       <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-brand hover:underline">

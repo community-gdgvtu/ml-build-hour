@@ -72,7 +72,7 @@ export default function AboutPage() {
                   GitHub repository. Community members can contribute improvements, fix bugs, and help it grow.
                 </p>
                 <a
-                  href="https://github.com/gdgocbelagavi/community-gdgvtu-build-hour"
+                  href="https://github.com/community-gdgvtu/ml-build-hour"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
